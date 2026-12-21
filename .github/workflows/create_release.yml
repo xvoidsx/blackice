@@ -1,4 +1,4 @@
-name: uBO Lite release
+name: blackice release
 
 on: workflow_dispatch
 
@@ -50,7 +50,7 @@ jobs:
         run: |
           UBOL_REPO_DIR=$(pwd)
           cd $UBLOCK_REPO_DIR
-          tools/make-mv3.sh edge ${{ env.TAGNAME }}
+          tools/make-mv3.sh edge ${{ env.TAGNAME }} before=$UBOL_REPO_DIR
           echo "EDGE_PACKAGE=blackice-edge-${{ env.TAGNAME }}.zip" >> $GITHUB_ENV
           cd - > /dev/null
       # Firefox
@@ -60,7 +60,7 @@ jobs:
         run: |
           UBOL_REPO_DIR=$(pwd)
           cd $UBLOCK_REPO_DIR
-          tools/make-mv3.sh firefox ${{ env.TAGNAME }}
+          tools/make-mv3.sh firefox ${{ env.TAGNAME }} before=$UBOL_REPO_DIR
           echo "FIREFOX_PACKAGE=blackice-firefox-${{ env.TAGNAME }}.xpi" >> $GITHUB_ENV
           cd - > /dev/null
       # Safari
@@ -73,12 +73,25 @@ jobs:
           tools/make-mv3.sh safari ${{ env.TAGNAME }}
           echo "SAFARI_PACKAGE=blackice-safari-${{ env.TAGNAME }}.zip" >> $GITHUB_ENV
           cd - > /dev/null
-      - name: Commit uBOLite MV3 package files
+      # Ladybird (separate variant, kori/GitHub only, never a store build)
+      - name: Build Ladybird blackice
+        run: |
+          UBOL_REPO_DIR=$(pwd)
+          tools/make-ladybird.sh "$UBLOCK_REPO_DIR/dist/build/blackice.firefox" "$UBLOCK_REPO_DIR/dist/build/blackice.ladybird"
+          cd "$UBLOCK_REPO_DIR/dist/build/blackice.ladybird"
+          zip -qr "../blackice-ladybird-${{ env.TAGNAME }}.xpi" ./*
+          echo "LADYBIRD_PACKAGE=blackice-ladybird-${{ env.TAGNAME }}.xpi" >> $GITHUB_ENV
+      - name: Checksums
+        run: |
+          cd "$UBLOCK_REPO_DIR/dist/build"
+          sha256sum blackice-chromium-${{ env.TAGNAME }}.zip blackice-edge-${{ env.TAGNAME }}.zip blackice-firefox-${{ env.TAGNAME }}.xpi blackice-ladybird-${{ env.TAGNAME }}.xpi > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+      - name: Commit blackice MV3 package files
         # https://github.com/marketplace/actions/github-action-for-committing-changes-to-a-repository
         uses: devops-infra/action-commit-push@master
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          commit_message: "[workflow] Update uBOLite MV3 package files for ${{ env.TAGNAME }}"
+          commit_message: "[workflow] Update blackice MV3 package files for ${{ env.TAGNAME }}"
       - name: Assemble release text
         run: |
           sed -e 's/%tag%/${{ env.TAGNAME }}/g' .github/workflows/RELEASE_BODY.md > release_body0.txt
@@ -98,4 +111,6 @@ jobs:
             ${{ env.UBLOCK_REPO_DIR }}/dist/build/${{ env.CHROMIUM_PACKAGE }} \
             ${{ env.UBLOCK_REPO_DIR }}/dist/build/${{ env.EDGE_PACKAGE }} \
             ${{ env.UBLOCK_REPO_DIR }}/dist/build/${{ env.FIREFOX_PACKAGE }} \
-            ${{ env.UBLOCK_REPO_DIR }}/dist/build/${{ env.SAFARI_PACKAGE }}
+            ${{ env.UBLOCK_REPO_DIR }}/dist/build/${{ env.SAFARI_PACKAGE }} \
+            ${{ env.UBLOCK_REPO_DIR }}/dist/build/${{ env.LADYBIRD_PACKAGE }} \
+            ${{ env.UBLOCK_REPO_DIR }}/dist/build/SHA256SUMS.txt
