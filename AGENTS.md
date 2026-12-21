@@ -225,7 +225,21 @@ GPLv3 (`LICENSE` at root; `uBlock/LICENSE.txt` covers engine sources).
   on every platform build including Edge. Verify zero
   remote-injection patterns in every package before submission.
 
-## Ladybird (separate variant, never a store build)
+## Ladybird (separate variant, never a store build) — PARKED 2026-12-21
+
+- **Status: parked.** Raven benched the pre-release 2026.1221.624
+  Ladybird .xpi on 2026-12-21 and it did not work: (1) still no
+  blocking appearing to happen on ad/tracker sites (no badge counts),
+  (2) the dashboard link from the welcome page went to an error page,
+  (3) the logo did not show in the welcome popup on first load.
+  Decision that night: Chromium (Chrome/Edge stores) is the focus;
+  Ladybird + Firefox get a dedicated night later. The fallback engine
+  code stays in-tree dormant — do not delete it — but the Ladybird
+  package is **not built or shipped** (removed from
+  `create_release.yml` and from the 2026.1221.624 pre-release assets)
+  until that night. Start debugging from the three symptoms above:
+  badge/engine bootstrap, dashboard URL resolution, welcome-page
+  subresources (logo) in Ladybird.
 
 - Ladybird has **no declarativeNetRequest**; it has full blocking
   `webRequest` in MV3. The Ladybird variant therefore enforces the

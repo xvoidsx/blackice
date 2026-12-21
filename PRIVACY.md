@@ -27,6 +27,12 @@ Blackice requests broad host permissions because content blocking
 requires seeing web requests to block them. Blocked or allowed requests
 are never transmitted anywhere.
 
+## Limited Use
+
+Blackice's use of information received from browser APIs adheres to the
+Chrome Web Store User Data Policy, including the Limited Use requirements.
+In practice: no user data is collected, used, or transferred at all.
+
 ## Changes
 
 If this policy ever changes, the new version will be posted at this URL
