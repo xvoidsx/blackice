@@ -182,5 +182,7 @@
 {"action":{"type":"allow"},"condition":{"urlFilter":"||tags.tiqcdn.com/utag/sanoma-fi/*/utag.js"},"id":181,"priority":30},
 {"action":{"type":"allow"},"condition":{"resourceTypes":["script"],"urlFilter":"||srk.fi/*/cookielaw.js"},"id":182,"priority":30},
 {"action":{"type":"allow"},"condition":{"resourceTypes":["xmlhttprequest"],"urlFilter":"||sf.nm-ovp.nelonenmedia.fi/logger/logger-ini.json"},"id":183,"priority":30},
-{"action":{"redirect":{"transform":{"queryTransform":{"removeParams":["caid"]}}},"type":"redirect"},"condition":{"resourceTypes":["image","main_frame","sub_frame","xmlhttprequest"],"urlFilter":"||v.fwmrm.net/ad/g/1*^caid="},"id":184}
+{"action":{"redirect":{"transform":{"queryTransform":{"removeParams":["caid"]}}},"type":"redirect"},"condition":{"resourceTypes":["image","main_frame","sub_frame","xmlhttprequest"],"urlFilter":"||v.fwmrm.net/ad/g/1*^caid="},"id":184},
+{"action":{"type":"block"},"condition":{"initiatorDomains":["hintaseuranta.fi"],"requestDomains":["claspo.io"]},"id":185,"priority":10},
+{"action":{"type":"block"},"condition":{"resourceTypes":["xmlhttprequest"],"urlFilter":"||hintaseuranta.fi/data/deals/banner"},"id":186,"priority":10}
 ]

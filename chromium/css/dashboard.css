@@ -84,3 +84,5 @@ body.busy[data-pane] > section[data-pane="busy"] {
 :root.mobile nav .logo {
     display: none;
     }
+
+html { scrollbar-gutter: stable; }

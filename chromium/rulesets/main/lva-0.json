@@ -154,5 +154,6 @@
 {"action":{"type":"allow"},"condition":{"resourceTypes":["xmlhttprequest"],"urlFilter":"||playapi.mtgx.tv/v3/adinfo"},"id":153,"priority":30},
 {"action":{"type":"allow"},"condition":{"domainType":"firstParty","resourceTypes":["script"],"urlFilter":"||lsm.lv/public/scripts/ads.js"},"id":154,"priority":30},
 {"action":{"type":"allow"},"condition":{"domainType":"firstParty","resourceTypes":["xmlhttprequest"],"urlFilter":"||varianti.lv/ads/load_ad_images/"},"id":155,"priority":30},
-{"action":{"type":"allow"},"condition":{"domainType":"firstParty","resourceTypes":["xmlhttprequest"],"urlFilter":"||visidarbi.lv/advertisements"},"id":156,"priority":30}
+{"action":{"type":"allow"},"condition":{"domainType":"firstParty","resourceTypes":["xmlhttprequest"],"urlFilter":"||visidarbi.lv/advertisements"},"id":156,"priority":30},
+{"action":{"type":"allow"},"condition":{"domainType":"firstParty","resourceTypes":["script"],"urlFilter":"||press.lv/banners/ads.js"},"id":157,"priority":30}
 ]

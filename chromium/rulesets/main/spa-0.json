@@ -576,5 +576,6 @@
 {"action":{"type":"allow"},"condition":{"resourceTypes":["xmlhttprequest"],"urlFilter":"||adpass.atresmedia.com/*/index/*/ad*.js"},"id":575,"priority":30},
 {"action":{"type":"allow"},"condition":{"domainType":"firstParty","urlFilter":"||firmadigital.gob.ec/wp-content/plugins/banner-ads-rotator/"},"id":576,"priority":30},
 {"action":{"type":"allow"},"condition":{"domainType":"firstParty","resourceTypes":["script"],"urlFilter":"||letrasyfuentes.com/tardisrocinante/screx.js?"},"id":577,"priority":30},
-{"action":{"type":"allow"},"condition":{"domainType":"firstParty","resourceTypes":["sub_frame"],"urlFilter":"||hentaihd.xyz/ads/"},"id":578,"priority":30}
+{"action":{"type":"allow"},"condition":{"domainType":"firstParty","resourceTypes":["sub_frame"],"urlFilter":"||hentaihd.xyz/ads/"},"id":578,"priority":30},
+{"action":{"type":"block"},"condition":{"urlFilter":"||carrefour.es/cloud-api/recommenders/v1/web_citrus_search"},"id":579,"priority":10}
 ]

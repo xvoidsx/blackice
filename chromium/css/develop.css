@@ -168,3 +168,28 @@ section[data-pane="develop"] > div > * {
     background-color: color-mix(in srgb, var(--info3-ink) 15%, transparent 85%);
     padding: var(--default-gap-xxsmall) var(--default-gap-xsmall);
     }
+/* upstream panel button ids */
+body[data-pane="develop"] {
+section[data-pane="develop"] {
+section[data-pane="develop"] > div {
+section[data-pane="develop"] > div > * {
+.cm-container .cm-editor .cm-panel.cm-search {
+.cm-container .cm-editor .cm-panel.cm-search > * {
+.cm-container .cm-editor .cm-panel.cm-search .cm-textfield,
+.cm-container .cm-editor .cm-panel.cm-search .cm-button,
+.cm-container .cm-editor .cm-panel.cm-search label {
+.cm-container .cm-editor .cm-panel .warning {
+.cm-container .cm-editor .cm-panel {
+.cm-container .cm-editor .cm-panel button {
+.cm-container .cm-editor .cm-panel.io-panel button#developRevert {
+.cm-container .cm-editor .cm-panel.io-panel:not([data-io~="apply"]) button#developSave {
+.cm-container .cm-editor .cm-panel.io-panel:not([data-io~="revert"]) button#developRevert {
+.cm-container .cm-editor .cm-panel.io-panel:not([data-io~="import"]) button#developImport {
+.cm-container .cm-editor .cm-panel.io-panel:not([data-io~="export"]) button#developExport {
+.cm-container .cm-editor .cm-panel.info-panel {
+.cm-container .cm-editor .cm-panel.info-panel .info {
+.cm-container .cm-editor .cm-panel.info-panel .close {
+.cm-container .cm-editor .cm-panel.info-panel .close::after {
+.cm-container .cm-editor .cm-panel.summary-panel {
+.cm-container .cm-editor .cm-panel.summary-panel .info {
+.cm-container .cm-editor .cm-panel.feedback-panel {

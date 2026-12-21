@@ -140,5 +140,8 @@
 {"action":{"type":"allow"},"condition":{"resourceTypes":["image"],"urlFilter":"||opti.cz/wp-content/uploads/*/reklama_*.jpg"},"id":139,"priority":30},
 {"action":{"type":"allow"},"condition":{"resourceTypes":["image"],"urlFilter":"||optika-opti.cz/wp-content/uploads/*/reklama_*.jpg"},"id":140,"priority":30},
 {"action":{"type":"allow"},"condition":{"resourceTypes":["xmlhttprequest"],"urlFilter":"||api.youradio.cz/v2/ads/preroll"},"id":141,"priority":30},
-{"action":{"type":"block"},"condition":{"resourceTypes":["script"],"urlFilter":"||eduself.sk/public/js/prebid-ads.js"},"id":142,"priority":40}
+{"action":{"type":"block"},"condition":{"resourceTypes":["script"],"urlFilter":"||eduself.sk/public/js/prebid-ads.js"},"id":142,"priority":40},
+{"action":{"type":"block"},"condition":{"urlFilter":"||rs.kurzy.cz/e/adv"},"id":143,"priority":10},
+{"action":{"type":"block"},"condition":{"urlFilter":"||rs.kurzy.cz/e/prf"},"id":144,"priority":10},
+{"action":{"type":"block"},"condition":{"urlFilter":"||s.fin.cz/l/adv_async_consent*.js"},"id":145,"priority":10}
 ]

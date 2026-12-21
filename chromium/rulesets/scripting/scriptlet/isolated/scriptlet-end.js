@@ -1,7 +1,7 @@
 /*******************************************************************************
 
     uBlock Origin Lite - a comprehensive, MV3-compliant content blocker
-    Copyright (C) 2026-present Raymond Hill
+    Copyright (C) 2014-present Raymond Hill
 
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -17,15 +17,25 @@
     along with this program.  If not, see {http://www.gnu.org/licenses/}.
 
     Home: https://github.com/gorhill/uBlock
+
 */
 
 // Important!
 // Isolate from global scope
-(function uBOL_preventPopup() {
 
-    const details = {"id":"annoyances-overlays","block":{"hostnames":[],"regexes":["awebsto","[{\"re\":\"^[^:]+:\\\\/\\\\/([^:/]+\\\\.)?awebstories\\\\.com\\\\/wp-content\\\\/plugins\\\\/secure-copy-content-protection[^%.0-9a-z_-]?\",\"f\":\"i\"}]"]},"allow":{"hostnames":[],"regexes":[]}};
+// Start of local scope
+(function uBOL_scriptletFrameworkEnd($SECRET_ID$) {
 
-    self.preventPopupDetails = self.preventPopupDetails || [];
-    self.preventPopupDetails.push(details);
+/******************************************************************************/
 
-})();
+const scriptletGlobals = self[$SECRET_ID$];
+delete self[$SECRET_ID$];
+scriptletGlobals.origins = undefined;
+scriptletGlobals.functionRefs = undefined
+
+/******************************************************************************/
+
+// End of local scope
+})("296f3e23-7013-4140-8ea1-c2ccd4b26ab7");
+
+void 0;
