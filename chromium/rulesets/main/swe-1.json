@@ -163,7 +163,7 @@
 {"action":{"type":"block"},"condition":{"initiatorDomains":["usabil.nu"],"requestDomains":["cookies.dizparchstd.se"]},"id":162,"priority":10},
 {"action":{"type":"block"},"condition":{"initiatorDomains":["meetingsinternational.se"],"urlFilter":"aa-server-select"},"id":163,"priority":10},
 {"action":{"type":"block"},"condition":{"initiatorDomains":["gratis.se"],"requestDomains":["hq.volomedia.com"]},"id":164,"priority":10},
-{"action":{"type":"block"},"condition":{"initiatorDomains":["kurera.se","onkologiisverige.se","rejsa.nu","skanesfolkblad.se"],"resourceTypes":["script"],"urlFilter":"/pa-"},"id":165,"priority":10},
+{"action":{"type":"block"},"condition":{"initiatorDomains":["diginytt.se","kurera.se","onkologiisverige.se","rejsa.nu","skanesfolkblad.se"],"resourceTypes":["script"],"urlFilter":"/pa-"},"id":165,"priority":10},
 {"action":{"type":"block"},"condition":{"initiatorDomains":["stoppapressarna.se"],"requestDomains":["instiengage.com"]},"id":166,"priority":10},
 {"action":{"type":"block"},"condition":{"initiatorDomains":["uex.se"],"requestDomains":["jenkler.se"]},"id":167,"priority":10},
 {"action":{"type":"block"},"condition":{"initiatorDomains":["varmepumpsforum.com"],"requestDomains":["leazard.io"]},"id":168,"priority":10},

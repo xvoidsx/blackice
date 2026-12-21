@@ -193,6 +193,13 @@ if ( isBackgroundProcess !== true ) {
         for ( const elem of root.querySelectorAll('[data-i18n]') ) {
             let text = i18n$(elem.getAttribute('data-i18n'));
             if ( !text ) { continue; }
+            // blackice: elements carrying hardcoded fallback text (welcome
+            // page, for browsers with no i18n injection) must have that
+            // fallback replaced, not appended to — safeTextToDOM only
+            // replaces a lone "_" placeholder, so clear first.
+            if ( elem.hasAttribute('data-i18n-fallback') ) {
+                elem.textContent = '';
+            }
             if ( text.indexOf('{{') === -1 ) {
                 safeTextToDOM(text, elem);
                 continue;

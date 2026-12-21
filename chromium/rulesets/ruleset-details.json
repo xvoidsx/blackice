@@ -1133,8 +1133,8 @@
   "tags": "malware polish polski",
   "homeURL": "https://cert.pl/lista-ostrzezen/",
   "filters": {
-   "total": 24464,
-   "accepted": 24464,
+   "total": 24473,
+   "accepted": 24473,
    "rejected": 0
   },
   "rules": {
@@ -1327,7 +1327,7 @@
   },
   "css": {
    "generic": 311,
-   "specific": 1505
+   "specific": 1506
   },
   "popups": 8
  },

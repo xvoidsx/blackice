@@ -1,5 +1,5 @@
-Secret: 296f3e23-7013-4140-8ea1-c2ccd4b26ab7
-Version: 2026.1221.624
+Secret: 8d25fc82-6329-4b94-8abc-d8b7c9eab640
+Version: 2026.1221.703
 ============================
 Listset for 'ublock-filters':
 Input filter count: 10763
@@ -109,7 +109,7 @@ CSS-generic-low: 173 plain CSS selectors
 CSS-generic-high: 70 plain CSS selectors
 CSS-generic: 429 specific CSS exceptions
 CSS-specific: 6232 distinct filters for 5062 distinct hostnames
-make-scriptlets.js / compile(): Can't find zeta_a77704db85e147e690aebcfca6fbbc1d scriptlet
+make-scriptlets.js / compile(): Can't find zeta_abf8f22ee33e47559e8996a6b5a45ee0 scriptlet
 ============================
 Listset for 'brave-unbreak':
 Input filter count: 474
@@ -858,11 +858,11 @@ make-scriptlets.js / compile(): Can't find ac.js scriptlet
 make-scriptlets.js / compile(): Can't find ac.js scriptlet
 ============================
 Listset for 'pol-3':
-Input filter count: 24464
-	Accepted filter count: 24464
+Input filter count: 24473
+	Accepted filter count: 24473
 	Rejected filter count: 0
 Output rule count: 1
-	Pruning requestDomains: from 24464 to 19911
+	Pruning requestDomains: from 24473 to 19912
 
 	Maybe good regexes (raw/minimized): 0/0
 	Static rules (raw/minimized): 1/1
@@ -993,7 +993,7 @@ Output rule count: 1515
 CSS-generic-low: 248 plain CSS selectors
 CSS-generic-high: 54 plain CSS selectors
 CSS-generic: 9 specific CSS exceptions
-CSS-specific: 1580 distinct filters for 1505 distinct hostnames
+CSS-specific: 1580 distinct filters for 1506 distinct hostnames
 ============================
 Listset for 'tha-0':
 Input filter count: 779
