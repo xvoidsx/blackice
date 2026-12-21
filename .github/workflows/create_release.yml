@@ -79,7 +79,7 @@ jobs:
       - name: Checksums
         run: |
           cd "$UBLOCK_REPO_DIR/dist/build"
-          sha256sum blackice-chromium-${{ env.TAGNAME }}.zip blackice-edge-${{ env.TAGNAME }}.zip blackice-firefox-${{ env.TAGNAME }}.xpi > SHA256SUMS.txt
+          sha256sum blackice-chromium-${{ env.TAGNAME }}.zip blackice-edge-${{ env.TAGNAME }}.zip blackice-firefox-${{ env.TAGNAME }}.xpi blackice-safari-${{ env.TAGNAME }}.zip > SHA256SUMS.txt
           cat SHA256SUMS.txt
       - name: Commit blackice MV3 package files
         # https://github.com/marketplace/actions/github-action-for-committing-changes-to-a-repository
