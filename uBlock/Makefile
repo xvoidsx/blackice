@@ -70,25 +70,25 @@ dist/build/mv3-data:
 ubol-codemirror:
 	$(MAKE) -sC platform/mv3/extension/lib/codemirror/codemirror-ubol/ ubol.bundle
 
-dist/build/blackice.chromium: tools/make-mv3.sh $(mv3-sources) $(platform) $(mv3-data) dist/build/mv3-data
+dist/build/uBOLite.chromium: tools/make-mv3.sh $(mv3-sources) $(platform) $(mv3-data) dist/build/mv3-data
 	tools/make-mv3.sh chromium
 
-mv3-chromium: ubol-codemirror dist/build/blackice.chromium
+mv3-chromium: ubol-codemirror dist/build/uBOLite.chromium
 
-dist/build/blackice.firefox: tools/make-mv3.sh $(mv3-sources) $(platform) $(mv3-data) dist/build/mv3-data
+dist/build/uBOLite.firefox: tools/make-mv3.sh $(mv3-sources) $(platform) $(mv3-data) dist/build/mv3-data
 	tools/make-mv3.sh firefox
 
-mv3-firefox: ubol-codemirror dist/build/blackice.firefox
+mv3-firefox: ubol-codemirror dist/build/uBOLite.firefox
 
-dist/build/blackice.edge: tools/make-mv3.sh $(mv3-sources) $(mv3-edge-deps) $(mv3-data) dist/build/mv3-data
+dist/build/uBOLite.edge: tools/make-mv3.sh $(mv3-sources) $(mv3-edge-deps) $(mv3-data) dist/build/mv3-data
 	tools/make-mv3.sh edge
 
-mv3-edge: ubol-codemirror dist/build/blackice.edge
+mv3-edge: ubol-codemirror dist/build/uBOLite.edge
 
-dist/build/blackice.safari: tools/make-mv3.sh $(mv3-sources) $(mv3-safari-deps) $(mv3-data) dist/build/mv3-data
+dist/build/uBOLite.safari: tools/make-mv3.sh $(mv3-sources) $(mv3-safari-deps) $(mv3-data) dist/build/mv3-data
 	tools/make-mv3.sh safari
 
-mv3-safari: ubol-codemirror dist/build/blackice.safari
+mv3-safari: ubol-codemirror dist/build/uBOLite.safari
 
 dist/build/uAssets:
 	tools/pull-assets.sh
@@ -118,7 +118,7 @@ publish-edge:
 		ghasset=chromium.zip \
 		datebasedmajor=1 \
 		storeid=odfafepnkmbhccpbejgmiehpchacaeak \
-		productid=$(shell secret-tool lookup token ubo_edge_id) \
+		productid=ubo_edge_id \
 		notes="See release notes at https://github.com/gorhill/uBlock/releases"
 
 # Usage: make publish-firefox version=?

@@ -64,7 +64,7 @@
     "description": "Label to be used to hide popup panel sections"
   },
   "popupNoWebsite": {
-    "message": "not a website",
+    "message": "није веб сајт",
     "description": "Used when popup panel is opened for a local web page"
   },
   "3pGroupDefault": {
@@ -116,7 +116,7 @@
     "description": "Text label heading the import/export area of custom filters"
   },
   "customFiltersImportTextareaPlaceholder": {
-    "message": "Одређени козметички/скриптлет филтери које желите додати",
+    "message": "Специфични козметички филтери за додавање",
     "description": "Placeholder text which describes the purpose of the textarea widget"
   },
   "userScriptsInfo": {

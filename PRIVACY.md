@@ -1,6 +1,6 @@
 # Blackice Privacy Policy
 
-**Effective date:** September 22, 2026
+**Effective date:** December 21, 2026
 
 Blackice is built by the xvoidsx collective. This policy is short because
 there is almost nothing to say.
@@ -13,11 +13,13 @@ happens locally on your device using filter lists stored on your device.
 
 ## Filter list updates
 
-Like uBlock Origin Lite, from which Blackice is forked, the extension
-periodically fetches filter-list updates from public filter-list sources
-over HTTPS. These requests contain no identifying information beyond what
-is inherent to any HTTPS request (such as your IP address, visible to the
-list host as with any web request).
+The filter lists bundled with Blackice are compiled into the extension at
+build time; the extension does not periodically fetch filter-list updates
+at runtime. The only network requests Blackice itself makes are for filter
+lists or user scripts that you explicitly choose to import by URL, fetched
+over HTTPS from the address you provide. Those requests contain no
+identifying information beyond what is inherent to any HTTPS request (such
+as your IP address, visible to the host as with any web request).
 
 ## Permissions
 

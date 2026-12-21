@@ -353,3 +353,5 @@ body.needReload #refresh {
 :root.desktop .tool:hover {
     background-color: var(--popup-toolbar-surface-hover);
 }
+
+.filteringModeSlider[data-level="0"] ~ .localTools > *:is(#gotoPicker,#gotoUnpicker) { display:none; }

@@ -1,3 +1,124 @@
+- Updated filter lists
+
+----------
+
+### 2026.1218.1630
+
+- Updated filter lists
+
+----------
+
+### 2026.1214.1444
+
+- [Enable user script messaging when user scripts are registered](https://github.com/gorhill/uBlock/commit/7985217429) by @rigaz29 <https://github.com/rigaz29>
+- [Do not let `cssAPI.insert()` throw when messaging is unavailable](https://github.com/gorhill/uBlock/commit/e3b69abe71) by @rigaz29 <https://github.com/rigaz29>
+- [[picker] Do not use `crypto.raondomUUID()` for random attribute name](https://github.com/gorhill/uBlock/commit/fbdfcc8524)
+- [Reserve scrollbar gutter in dashboard to prevent tab bar shift](https://github.com/gorhill/uBlock/commit/81f8231aa4) by @MineGene <https://github.com/MineGene>
+- Updated filter lists
+
+----------
+
+### 2026.1210.1510
+
+- [Add "Stevo's AI Blocklist" as stock list](https://github.com/gorhill/uBlock/commit/88ef70cbfa)
+- Updated filter lists
+
+----------
+
+### 2026.1204.2038
+
+- Updated filter lists
+
+----------
+
+### 2026.1127.1828
+
+- Updated filter lists
+
+----------
+
+### 2026.1124.1811
+
+- Updated filter lists
+
+----------
+
+### 2026.1122.1948
+
+- [[scriptlets] Add support for path-based targets](https://github.com/gorhill/uBlock/commit/a23b117141)
+- [Improve launch reliability of overlay-based tools](https://github.com/gorhill/uBlock/commit/686d00432e)
+- [[security] Conceal DOM of overlay-based tools inside a shadow DOM](https://github.com/gorhill/uBlock/commit/1765528bec)
+- Updated filter lists
+
+----------
+
+### 2026.1116.1650
+
+- [Report html/body elements in element picker](https://github.com/gorhill/uBlock/commit/9510a0b38c)
+- Updated filter lists
+
+----------
+
+### 2026.1110.1816
+
+- [Do not report user styles injection failure as error](https://github.com/gorhill/uBlock/commit/b4979e4b6b)
+- [Valid secret required to launch interactive tool overlays](https://github.com/gorhill/uBlock/commit/ead588aa5c)
+- Updated filter lists
+
+----------
+
+### 2026.1103.1743
+
+- Updated filter lists
+
+----------
+
+### 2026.1026.1812
+
+- [Fix permission grant routing](https://github.com/uBlockOrigin/uBOL-home/pull/773) by @gitbyapp
+- [Fix permission change serialization and userScripts state caching](https://github.com/uBlockOrigin/uBOL-home/pull/772) by @gitbyapp
+- Updated filter lists
+
+----------
+
+### 2026.1021.1354
+
+- Updated filter lists
+
+----------
+
+### 2026.1018.2229
+
+- [Remove no longer needed Safari workaround in overlay tools](https://github.com/gorhill/uBlock/commit/dfca51bea2)
+- [Fix unstyled frame quirk when launching overlay tools](https://github.com/gorhill/uBlock/commit/91ac031726)
+- Updated filter lists
+
+----------
+
+### 2026.1012.1545
+
+- [Remove access to filter creation in popup when "no filtering"](https://github.com/gorhill/uBlock/commit/610c2431dc)
+- [De-duplicate scriptlet functions across rulesets](https://github.com/gorhill/uBlock/commit/b711687470)
+- Updated filter lists
+
+----------
+
+### 2026.1006.1931
+
+- Updated filter lists
+
+----------
+
+### 2026.930.1227
+
+- Updated filter lists
+
+----------
+
+### 2026.926.2202
+
+- [Add support for editor commands as buttons](https://github.com/gorhill/uBlock/commit/a3185dc14a)
+- [Improve detection of non-website pages](https://github.com/gorhill/uBlock/commit/815627024c)
 - [Add support for web_accessible_resources-based scriptlet filters](https://github.com/gorhill/uBlock/commit/bf7c4764fc)
 - Updated filter lists
 

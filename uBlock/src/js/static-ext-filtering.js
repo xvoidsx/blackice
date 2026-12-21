@@ -142,7 +142,7 @@ staticExtFilteringEngine.fromCompiledContent = function(reader, options) {
     htmlFilteringEngine.fromCompiledContent(reader, options);
 };
 
-staticExtFilteringEngine.toSelfie = function() {
+staticExtFilteringEngine.toSelfie = async function() {
     return {
         cosmetic: cosmeticFilteringEngine.toSelfie(),
         scriptlets: scriptletFilteringEngine.toSelfie(),
@@ -156,10 +156,8 @@ staticExtFilteringEngine.fromSelfie = async function(selfie) {
     cosmeticFilteringEngine.fromSelfie(selfie.cosmetic);
     httpheaderFilteringEngine.fromSelfie(selfie.httpHeaders);
     htmlFilteringEngine.fromSelfie(selfie.html);
-    if ( scriptletFilteringEngine.fromSelfie(selfie.scriptlets) === false ) {
-        return false;
-    }
-    return true;
+    const r = await scriptletFilteringEngine.fromSelfie(selfie.scriptlets);
+    return Boolean(r);
 };
 
 /******************************************************************************/

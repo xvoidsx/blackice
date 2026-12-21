@@ -22,6 +22,8 @@
 
 // For background page or non-background pages
 
+/* global browser */
+
 /******************************************************************************/
 
 vAPI.T0 = Date.now();
@@ -188,7 +190,7 @@ vAPI.webextFlavor = {
         soup.add('firefox')
             .add('html_filtering');
         const match = /Firefox\/(\d+)/.exec(ua);
-        flavor.major = match && parseInt(match[1], 10) || 115;
+        flavor.major = match && parseInt(match[1], 10) || 128;
     } else {
         const match = /\bChrom(?:e|ium)\/(\d+)/.exec(ua);
         if ( match !== null ) {
@@ -255,27 +257,27 @@ vAPI.closePopup = function() {
 //   Convert into asynchronous access API.
 
 vAPI.localStorage = {
-    clear: function() {
+    clear() {
         vAPI.messaging.send('vapi', {
             what: 'localStorage',
             fn: 'clear',
         });
     },
-    getItemAsync: function(key) {
+    getItemAsync(key) {
         return vAPI.messaging.send('vapi', {
             what: 'localStorage',
             fn: 'getItemAsync',
             args: [ key ],
-        });
+        }).then(v => v ?? null);
     },
-    removeItem: function(key) {
+    removeItem(key) {
         return vAPI.messaging.send('vapi', {
             what: 'localStorage',
             fn: 'removeItem',
             args: [ key ],
         });
     },
-    setItem: function(key, value = undefined) {
+    setItem(key, value = undefined) {
         return vAPI.messaging.send('vapi', {
             what: 'localStorage',
             fn: 'setItem',

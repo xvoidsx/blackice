@@ -14,8 +14,8 @@ BUILD_DIR="$1"
 [ -n "$BUILD_DIR" ] || { echo "usage: $0 <build-output-dir>" >&2; exit 1; }
 [ -d "$BUILD_DIR" ] || { echo "not a directory: $BUILD_DIR" >&2; exit 1; }
 
-find "$BUILD_DIR" -path "*rulesets/scripting/scriptlet/*" -name "*.js" | while read -r f; do
-    if grep -q "cdn\.viafoura\.net" "$f" 2>/dev/null; then
+find "$BUILD_DIR" -path "*rulesets/scripting/*" -name "*.js" | while read -r f; do
+    if grep -Eq "cdn\.viafoura\.net|createElement\(['\"]script['\"]\)[^\n]*https?://|\.src[[:space:]]*=[[:space:]]*['\"]https?://" "$f" 2>/dev/null; then
         echo "sanitizing: $f"
         python3 - "$f" << 'PYEOF'
 import sys
@@ -25,11 +25,13 @@ with open(path, 'r', encoding='utf-8', errors='replace') as fh:
 # The compiled scriptlet file has one JSON entry per line (roughly).
 # Remove any line containing the viafoura CDN URL.
 original = len(lines)
-lines = [l for l in lines if 'cdn.viafoura.net' not in l]
+import re
+pat = re.compile(r"cdn\.viafoura\.net|createElement\(['\"]script['\"]\).*https?://|\.src\s*=\s*['\"]https?://")
+lines = [l for l in lines if not pat.search(l)]
 removed = original - len(lines)
 with open(path, 'w', encoding='utf-8') as fh:
     fh.write('\n'.join(lines))
-print(f"  removed {removed} line(s) containing viafoura CDN from {path}")
+print(f"  removed {removed} remote-script-injecting line(s) from {path}")
 PYEOF
     fi
 done

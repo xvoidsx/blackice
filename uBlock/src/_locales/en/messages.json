@@ -895,7 +895,6 @@
     "message": "Markdown",
     "description": "Label for radio-button to pick export text format"
   },
-
   "supportOpenButton": {
     "message": "Open",
     "description": "Text for button which open an external web page in Support pane"

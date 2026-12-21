@@ -203,9 +203,10 @@ const update = function(tabId = undefined) {
     let newBits = 0;
     if ( µb.userSettings.contextMenuEnabled ) {
         const pageStore = tabId && µb.pageStoreFromTabId(tabId) || null;
-        if ( pageStore?.getNetFilteringSwitch() ) {
+        if ( pageStore?.isNotTrusted() ) {
             if ( µb.userFiltersAreEnabled() ) {
-                if ( pageStore.shouldApplySpecificCosmeticFilters(0) ) {
+                const cosmeticFiltering = pageStore.getCosmeticFiltering(0);
+                if ( cosmeticFiltering.specific ) {
                     newBits |= BLOCK_ELEMENT_BIT;
                 } else {
                     newBits |= BLOCK_RESOURCE_BIT;

@@ -159,7 +159,7 @@ remote-script-injection patterns in `rulesets/scripting/`.
 No zip is done until both platform zips pass, checked against the
 previous release's zips:
 
-- Manifest declares every expected ruleset (57 as of 2026-10),
+- Manifest declares every expected ruleset (58 as of 2026-12),
   **including `brave-unbreak`**; its compiled rules are present
   (~226 rules: `rulesets/main/brave-unbreak.json`; Edge keeps
   rulesets at the package root, so `brave-unbreak.json` there).
@@ -204,3 +204,56 @@ GPLv3 (`LICENSE` at root; `uBlock/LICENSE.txt` covers engine sources).
 - Keep Chrome/Edge/Mozilla store listings for discovery, but own the pipeline as backup and for navi machines (blackice is force-installed there anyway).
 - Worth exploring when there's free time. Also applies to future xvoidsx extensions.
 - Tracked in Linear + Notion.
+
+## Chromium (primary platform)
+
+- Sync cadence: track upstream uBOL-home releases; current sync is
+  upstream **2026.1218.1630** (December 2026), including the picker
+  universal-XSS fix. Reapply the Blackice patch set on each sync —
+  upstream security fixes must never be dropped by a stale UI file.
+- **58 rulesets** as of this sync: upstream's set (now including
+  Stevo's AI Blocklist, `stevoisiak-ai`) plus `brave-unbreak`.
+  Minimum Chrome version is 128.
+- Store conventions (avoid rejections): pure MV3/DNR, never
+  `webRequestBlocking` in Chrome/Edge/Firefox builds; remote-code
+  declaration answers **Yes** (userScripts API, user-imported filters
+  only); no data collection; privacy policy must match runtime
+  behavior (bundled lists compiled at build time, runtime fetch only
+  for user-imported lists/scripts); manifest author is xvoidsx.
+- The sanitize gate (`tools/sanitize-scriptlets.sh`) strips
+  remote-script-injecting scriptlets by pattern, not by host, and runs
+  on every platform build including Edge. Verify zero
+  remote-injection patterns in every package before submission.
+
+## Ladybird (separate variant, never a store build)
+
+- Ladybird has **no declarativeNetRequest**; it has full blocking
+  `webRequest` in MV3. The Ladybird variant therefore enforces the
+  same compiled DNR rulesets through the fallback engine in
+  `uBlock/platform/mv3/ladybird/` (`engine.js` + `ladybird-adapter.js`),
+  which maintains the action badge count the popup reads.
+- Build: `tools/make-ladybird.sh <firefox-build-dir> <output-dir>`
+  transforms a Firefox build — adds `webRequest`/`webRequestBlocking`,
+  removes the `declarativeNetRequest` permission and gecko settings,
+  names it "blackice (Ladybird)", keeps the
+  `declarative_net_request.rule_resources` catalog (the engine reads
+  enabled rulesets from it), and appends a guarded dynamic-import
+  bootstrap to `background.js`. Background must stay
+  `background.scripts` (event page); service-worker-only is a hard
+  install error in Ladybird.
+- Distribution is kori/GitHub only, named as the Ladybird version. It
+  never goes to Chrome/Edge/Mozilla stores. Unsigned .xpi installs
+  need Ladybird's Advanced-settings opt-in (or an AMO-signed package).
+- Known Ladybird bug: undeclared extension pages opened in a tab
+  (e.g. `welcome.html`) get no subresources and no API injection, so
+  the welcome page is self-sufficient — hardcoded English fallback
+  text (keeping `data-i18n`), inlined critical CSS, plain anchor to
+  the dashboard. Do not work around it with
+  `web_accessible_resources`.
+
+## Firefox (deferred)
+
+- A Firefox MV3 target builds from the same tree and is used for
+  benching. AMO submission is deferred; when it happens, the AMO
+  build stays DNR-only (no `webRequestBlocking`) and needs its own
+  store-compliance pass.
