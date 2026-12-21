@@ -76,6 +76,7 @@ fi
 
 echo "*** blackice.mv3: Copying common files"
 cp -R "$UBO_DIR"/src/css/fonts/Inter "$UBOL_DIR"/css/fonts/
+cp -R "$UBO_DIR"/src/css/fonts/OpenMono "$UBOL_DIR"/css/fonts/ # blackice UI font (OFL)
 cp "$UBO_DIR"/src/css/themes/default.css "$UBOL_DIR"/css/
 cp "$UBO_DIR"/src/css/common.css "$UBOL_DIR"/css/
 cp "$UBO_DIR"/src/css/dashboard-common.css "$UBOL_DIR"/css/

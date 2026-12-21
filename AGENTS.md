@@ -77,6 +77,15 @@ Kept in the build tree's `uBlock/` working copy:
 
 - nightshadeNeon UI: popup command card, element picker/zapper
   styling, katakana-rain dashboard, first-run welcome page, icons.
+- OpenMono UI typeface (2026-12-21): bundled subset woff2 (Regular+Bold,
+  ~17KB total, SIL OFL 1.1 in `uBlock/src/css/fonts/OpenMono/`),
+  `@font-face` in `extension/css/openmono.css`, linked ONLY from popup,
+  dashboard, and welcome — never injected picker/zapper UI, so no
+  `web_accessible_resources` and no font loading into web pages.
+- Welcome fallback text carries `data-i18n-fallback`; `i18n.render`
+  clears it before inserting the localized string (upstream
+  `safeTextToDOM` only replaces a lone `_`, otherwise appends — that
+  duplication shipped in 2026.1221.624).
 - Rebranded locale strings (`extName` = "Blackice", fork-attribution
   About strings stay — see Branding rules).
 - **Curated lists:** Brave's `brave-unbreak` is wired in at two

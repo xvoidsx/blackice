@@ -1,3 +1,10 @@
+- Fixed welcome page duplicated text (hardcoded fallback now replaced by localized strings, not appended)
+- OpenMono is now the UI typeface on popup, dashboard, and welcome (bundled subset woff2, SIL OFL 1.1)
+- Updated filter lists (upstream uBOL 2026.1218.1630 sync, 58 rulesets incl. brave-unbreak and stevoisiak-ai)
+- Ladybird variant parked after bench failure; Chromium/Edge are the focus
+
+----------
+
 - Updated filter lists
 
 ----------

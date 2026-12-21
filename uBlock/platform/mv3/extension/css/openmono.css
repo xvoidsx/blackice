@@ -1,0 +1,25 @@
+/* blackice: OpenMono UI typeface (xvoidsx house font, navi default mono).
+ * Bundled locally, subset woff2, SIL OFL 1.1 (css/fonts/OpenMono/OFL.txt).
+ * Linked only from extension UI pages (popup, dashboard, welcome) —
+ * never from injected picker/zapper UI, so no web_accessible_resources
+ * and no font loading into web pages. No remote fetch. */
+@font-face {
+    font-family: "OpenMono";
+    src: url("fonts/OpenMono/OpenMono-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: "OpenMono";
+    src: url("fonts/OpenMono/OpenMono-Bold.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+:root {
+    --font-family: "OpenMono", "Noto Sans", monospace;
+}
+body {
+    font-family: var(--font-family);
+}
